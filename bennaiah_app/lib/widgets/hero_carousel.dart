@@ -184,7 +184,9 @@ class _HeroCarouselState extends State<HeroCarousel> {
               width: active ? 22 : 6,
               height: 6,
               decoration: BoxDecoration(
-                color: active ? AppColors.gold : AppColors.border,
+                    color: active
+                    ? AppColors.gold
+                    : Colors.white.withValues(alpha: 0.25),
                 borderRadius: BorderRadius.circular(3),
               ),
             );

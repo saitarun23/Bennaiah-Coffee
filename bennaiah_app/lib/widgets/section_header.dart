@@ -7,12 +7,17 @@ class SectionHeader extends StatelessWidget {
   final String? actionLabel;
   final VoidCallback? onAction;
 
+  // Kept only so older calls like `dark: true` still compile.
+  // It is ignored: the colours below suit the light latte background.
+  final bool dark;
+
   const SectionHeader({
     super.key,
     required this.eyebrow,
     required this.title,
     this.actionLabel,
     this.onAction,
+    this.dark = false,
   });
 
   @override
@@ -26,22 +31,31 @@ class SectionHeader extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // Small label
                 Text(
                   eyebrow.toUpperCase(),
                   style: const TextStyle(
-                    color: AppColors.gold,
+                    color: AppColors.primary,
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 2,
                   ),
                 ),
                 const SizedBox(height: 4),
-                Text(title, style: Theme.of(context).textTheme.headlineSmall),
+                // Title
+                Text(
+                  title,
+                  style: Theme.of(context)
+                      .textTheme
+                      .headlineSmall
+                      ?.copyWith(color: AppColors.ink),
+                ),
                 const SizedBox(height: 8),
-                Container(width: 36, height: 2, color: AppColors.gold),
+                Container(width: 36, height: 2.5, color: AppColors.gold),
               ],
             ),
           ),
+          // "See all" link
           if (actionLabel != null)
             GestureDetector(
               onTap: onAction,
@@ -53,12 +67,15 @@ class SectionHeader extends StatelessWidget {
                       actionLabel!,
                       style: const TextStyle(
                         color: AppColors.primary,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w800,
                         fontSize: 13,
                       ),
                     ),
-                    const Icon(Icons.arrow_forward,
-                        size: 16, color: AppColors.primary),
+                    const Icon(
+                      Icons.arrow_forward,
+                      size: 16,
+                      color: AppColors.primary,
+                    ),
                   ],
                 ),
               ),
