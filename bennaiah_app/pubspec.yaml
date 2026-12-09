@@ -20,9 +20,9 @@ flutter:
 
   assets:
     - assets/images/logo.png
-    - assets/images/banners/
-    - assets/images/categories/
-    - assets/images/products/
+    - assets/banners/
+    - assets/categories/
+    - assets/products/
 
   fonts:
     - family: Playfair

@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import '../core/constants/app_colors.dart';
 import '../models/product.dart';
 
-const _p = 'assets/images/products/';
-const _b = 'assets/images/banners/';
-const _c = 'assets/images/categories/';
+const _p = 'assets/products/';
+const _b = 'assets/banners/';
+const _c = 'assets/categories/';
 
 const categories = <Category>[
   Category(
