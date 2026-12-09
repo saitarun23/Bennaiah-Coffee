@@ -32,14 +32,14 @@ class HomeScreen extends StatelessWidget {
     final best = products.where((p) => p.bestSeller).toList();
     final inSeason = products.where((p) => p.isNew).toList();
 
-    // The brown background for the whole home screen
+    // Same background colour as every other screen
     return ColoredBox(
-      color: AppColors.latte,
+      color: AppColors.background,
       child: SafeArea(
         top: false,
         child: CustomScrollView(
           slivers: [
-            // ---------- Header (white) with wallet ----------
+            // ---------- Header ----------
             SliverToBoxAdapter(
               child: Container(
                 padding: EdgeInsets.fromLTRB(
@@ -48,14 +48,26 @@ class HomeScreen extends StatelessWidget {
                   20,
                   20,
                 ),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.vertical(
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFFFFFAEC), Color(0xFFF4E6BF)],
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                  ),
+                  borderRadius: const BorderRadius.vertical(
                     bottom: Radius.circular(30),
                   ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.brown.withValues(alpha: 0.12),
+                      blurRadius: 16,
+                      offset: const Offset(0, 6),
+                    ),
+                  ],
                 ),
                 child: Column(
                   children: [
+                    // Logo, name, wallet
                     Row(
                       children: [
                         const LogoMark(size: 54),
@@ -71,7 +83,8 @@ class HomeScreen extends StatelessWidget {
                                     .headlineSmall
                                     ?.copyWith(
                                       color: AppColors.primary,
-                                      letterSpacing: 1,
+                                      letterSpacing: 0.2,
+                                      height: 1.1,
                                     ),
                               ),
                               const SizedBox(height: 4),
@@ -81,9 +94,9 @@ class HomeScreen extends StatelessWidget {
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   color: AppColors.olive,
-                                  fontSize: 9,
+                                  fontSize: 9.5,
                                   fontWeight: FontWeight.w800,
-                                  letterSpacing: 1.2,
+                                  letterSpacing: 0.6,
                                 ),
                               ),
                             ],
@@ -102,9 +115,9 @@ class HomeScreen extends StatelessWidget {
                         height: 54,
                         padding: const EdgeInsets.only(left: 16, right: 8),
                         decoration: BoxDecoration(
-                          color: AppColors.background,
+                          color: Colors.white,
                           borderRadius: BorderRadius.circular(18),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: AppColors.goldLight),
                         ),
                         child: Row(
                           children: [
@@ -147,7 +160,6 @@ class HomeScreen extends StatelessWidget {
             // ---------- Categories ----------
             SliverToBoxAdapter(
               child: SectionHeader(
-                dark: true,
                 eyebrow: 'From our farm',
                 title: 'Shop by category',
                 actionLabel: 'See all',
@@ -182,7 +194,7 @@ class HomeScreen extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.symmetric(vertical: 18),
                   decoration: BoxDecoration(
-                    color: AppColors.forest,
+                    color: AppColors.brown,
                     borderRadius: BorderRadius.circular(22),
                     border: Border.all(
                       color: AppColors.gold.withValues(alpha: 0.45),
@@ -205,7 +217,6 @@ class HomeScreen extends StatelessWidget {
             // ---------- In season ----------
             SliverToBoxAdapter(
               child: SectionHeader(
-                dark: true,
                 eyebrow: 'Hand picked',
                 title: 'In season now',
                 actionLabel: 'View all',
@@ -231,7 +242,6 @@ class HomeScreen extends StatelessWidget {
             // ---------- Best sellers ----------
             const SliverToBoxAdapter(
               child: SectionHeader(
-                dark: true,
                 eyebrow: 'Loved by families',
                 title: 'Best sellers',
               ),
